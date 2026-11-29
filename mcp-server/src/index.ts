@@ -185,7 +185,7 @@ async function handleMcpRequest(req: JsonRpcRequest, session: string, env: Env):
         },
         serverInfo: {
           name: "klaat-mcp-server",
-          version: "2.1.0"
+          version: "2.2.0"
         }
       }
     };

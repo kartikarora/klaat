@@ -1,6 +1,48 @@
 {
   "releases": [
     {
+      "version": "2.2.0",
+      "date": "2026-11-30",
+      "type": "release",
+      "title": "Release 2.2.0 - Neo-Brutalist Electric UI & Native Hardening",
+      "description": "Major release upgrading the codelab export UI, docs, and preview server to @kartikarora Brand Design System v2.0.0 with build-time syntax highlighting, --legacy export support, shell completions, skills evaluations, and GraalVM 25 native image hardening.",
+      "changes": [
+        {
+          "type": "feat",
+          "text": "Upgrade codelab export UI, docs site, and local preview server to @kartikarora Brand Design System v2.0.0 (Neo-Brutalist Electric) with build-time syntax highlighting (SyntaxHighlighter), top-left language badges, and Neo-Brutalist stepper buttons"
+        },
+        {
+          "type": "feat",
+          "text": "Add --legacy flag to export codelabs using the legacy klaat-elements template and restore legacy CDN assets for backwards compatibility"
+        },
+        {
+          "type": "feat",
+          "text": "Add completion command with argument completion candidates and automatic shell completion generation in Homebrew formulas (kartikarora/homebrew-tap)"
+        },
+        {
+          "type": "feat",
+          "text": "Support inline code formatting in headings, expose totalSteps in codelab.json, and add JS metadata API on <klaat-kodelab>"
+        },
+        {
+          "type": "feat",
+          "text": "Add live AI agent skills evaluation suite (evalSkills) with benchmark docs and CI integration"
+        },
+        {
+          "type": "fix",
+          "text": "Harden GraalVM 25 Native Image builds with Google Docs model reflection, TokenResponse / commentsViewMode configs, asset/template resource configs, and removal of unsupported SubstrateVM flags"
+        },
+        {
+          "type": "chore",
+          "text": "Prepare open-source release with Gitleaks scanning, fake GCP credentials fallback for contributors, and updated dependencies"
+        }
+      ],
+      "downloads": {
+        "macos_arm64": "https://distribute.kartikarora.me/bin/klaat/release/2.2.0/klaat-macos-arm64-2.2.0",
+        "linux_arm64": "https://distribute.kartikarora.me/bin/klaat/release/2.2.0/klaat-linux-arm64-2.2.0",
+        "linux_x64": "https://distribute.kartikarora.me/bin/klaat/release/2.2.0/klaat-linux-x64-2.2.0"
+      }
+    },
+    {
       "version": "2.0.1",
       "date": "2026-09-14",
       "type": "release",

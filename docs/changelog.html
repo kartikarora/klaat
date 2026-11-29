@@ -210,6 +210,49 @@
                 <div class="entry-header">
                     <h2 class="entry-title">
                         <span class="changelog-meta-badge badge-release">Stable</span>
+                        Version 2.2.0
+                    </h2>
+                    <span class="entry-date">2026-11-30</span>
+                </div>
+                <p class="text-muted" style="margin: 0; font-size: 0.95rem;">
+                    Major release upgrading the codelab export UI, docs, and preview server to <code>@kartikarora</code> Brand Design System v2.0.0 with build-time syntax highlighting, <code>--legacy</code> export support, shell completions, skills evaluations, and GraalVM 25 native image hardening.
+                </p>
+                <ul class="entry-changes">
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-feat">feat</span>
+                        <span>Upgrade codelab export UI, docs site, and local preview server to <code>@kartikarora</code> Brand Design System v2.0.0 (Neo-Brutalist Electric) with build-time syntax highlighting (<code>SyntaxHighlighter</code>), top-left language badges, and Neo-Brutalist stepper buttons.</span>
+                    </li>
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-feat">feat</span>
+                        <span>Add <code>--legacy</code> flag to export codelabs using the legacy <code>klaat-elements</code> template and restore legacy CDN assets for backwards compatibility.</span>
+                    </li>
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-feat">feat</span>
+                        <span>Add <code>completion</code> command with argument completion candidates and automatic shell completion generation in Homebrew formulas (<code>kartikarora/homebrew-tap</code>).</span>
+                    </li>
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-feat">feat</span>
+                        <span>Support inline code formatting in headings, expose <code>totalSteps</code> in <code>codelab.json</code>, and add JS metadata API on <code>&lt;klaat-kodelab&gt;</code>.</span>
+                    </li>
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-feat">feat</span>
+                        <span>Add live AI agent skills evaluation suite (<code>evalSkills</code>) with benchmark docs and CI integration.</span>
+                    </li>
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-fix">fix</span>
+                        <span>Harden GraalVM 25 Native Image builds with Google Docs model reflection, <code>TokenResponse</code> / <code>commentsViewMode</code> configs, asset/template resource configs, and removal of unsupported SubstrateVM flags.</span>
+                    </li>
+                    <li class="entry-change-item">
+                        <span class="tag-pill tag-chore">chore</span>
+                        <span>Prepare open-source release with Gitleaks scanning, fake GCP credentials fallback for contributors, and updated dependencies.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="entry-card">
+                <div class="entry-header">
+                    <h2 class="entry-title">
+                        <span class="changelog-meta-badge badge-release">Stable</span>
                         Version 2.0.1
                     </h2>
                     <span class="entry-date">2026-09-14</span>

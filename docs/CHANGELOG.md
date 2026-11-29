@@ -4,6 +4,15 @@ All notable changes to Klaat will be documented in this file and rendered on the
 
 ## Releases (Stable)
 
+### [2.2.0] - 2026-11-30
+- **feat(ui)**: Upgrade codelab export UI, docs site, and local preview server to `@kartikarora` Brand Design System v2.0.0 (Neo-Brutalist Electric) with build-time syntax highlighting (`SyntaxHighlighter`), top-left language badges, and Neo-Brutalist stepper buttons.
+- **feat(export)**: Add `--legacy` flag to export codelabs using the legacy `klaat-elements` template and restore legacy CDN assets for backwards compatibility.
+- **feat(cli)**: Add `completion` command with argument completion candidates and automatic shell completion generation in Homebrew formulas (`kartikarora/homebrew-tap`).
+- **feat(renderer)**: Support inline code formatting in headings, expose `totalSteps` in `codelab.json`, and add JS metadata API on `<klaat-kodelab>`.
+- **feat(evals)**: Add live AI agent skills evaluation suite (`evalSkills`) with benchmark docs and CI integration.
+- **fix(native)**: Harden GraalVM 25 Native Image builds with Google Docs model reflection, `TokenResponse` / `commentsViewMode` configs, asset/template resource configs, and removal of unsupported SubstrateVM flags.
+- **chore**: Prepare open-source release with Gitleaks scanning, fake GCP credentials fallback for contributors, and updated dependencies.
+
 ### [2.0.1] - 2026-09-14
 - **feat**: Upgrade to `@kartikarora/brand` 1.8.0 design system across all web components and docs.
 - **fix**: Prevent regression when parsing code comments containing quotes and contractions.
