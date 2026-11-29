@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-11-24T12:21:57.999189Z",
+    "timestamp": "2026-11-29T23:34:39.221214133Z",
     "model": "gemini-4-hydrogen",
     "mode": "Live API Evaluation",
     "judgeModel": "gemini-4-neon",
@@ -12,16 +12,16 @@
         "triggerPrecisionPct": 92.3076923076923,
         "triggerF1Pct": 95.99999999999999,
         "falsePositiveRatePct": 25.0,
-        "baselinePassRatePct": 8.333333333333332,
+        "baselinePassRatePct": 16.666666666666664,
         "agentPassRatePct": 33.33333333333333,
         "baselineCompileRatePct": 0.0,
         "agentCompileRatePct": 16.666666666666664,
         "baselineDurationCompliancePct": 50.0,
-        "agentDurationCompliancePct": 83.33333333333334,
+        "agentDurationCompliancePct": 100.0,
         "baselineCalloutCompliancePct": 0.0,
-        "agentCalloutCompliancePct": 83.33333333333334,
-        "avgBaselineJudgeScore": 2.25,
-        "avgAgentJudgeScore": 3.6666666666666665,
+        "agentCalloutCompliancePct": 100.0,
+        "avgBaselineJudgeScore": 2.4166666666666665,
+        "avgAgentJudgeScore": 3.8333333333333335,
         "perSkill": [
             {
                 "skillName": "klaat-cli",
@@ -29,9 +29,9 @@
                 "triggerRecallPct": 100.0,
                 "baselinePassRatePct": 0.0,
                 "agentPassRatePct": 100.0,
-                "avgBaselineLatencyMs": 4420,
-                "avgAgentLatencyMs": 5852,
-                "avgAgentTotalTokens": 3255,
+                "avgBaselineLatencyMs": 4060,
+                "avgAgentLatencyMs": 4282,
+                "avgAgentTotalTokens": 3246,
                 "avgBaselineJudgeScore": 1.3333333333333333,
                 "avgAgentJudgeScore": 5.0
             },
@@ -39,12 +39,12 @@
                 "skillName": "klaat-gdocs-author",
                 "totalCases": 3,
                 "triggerRecallPct": 100.0,
-                "baselinePassRatePct": 33.33333333333333,
+                "baselinePassRatePct": 66.66666666666666,
                 "agentPassRatePct": 0.0,
-                "avgBaselineLatencyMs": 6388,
-                "avgAgentLatencyMs": 5551,
-                "avgAgentTotalTokens": 4527,
-                "avgBaselineJudgeScore": 2.3333333333333335,
+                "avgBaselineLatencyMs": 6368,
+                "avgAgentLatencyMs": 3777,
+                "avgAgentTotalTokens": 4471,
+                "avgBaselineJudgeScore": 3.3333333333333335,
                 "avgAgentJudgeScore": 3.0
             },
             {
@@ -53,11 +53,11 @@
                 "triggerRecallPct": 100.0,
                 "baselinePassRatePct": 0.0,
                 "agentPassRatePct": 16.666666666666664,
-                "avgBaselineLatencyMs": 10326,
-                "avgAgentLatencyMs": 10501,
-                "avgAgentTotalTokens": 5418,
-                "avgBaselineJudgeScore": 2.6666666666666665,
-                "avgAgentJudgeScore": 3.3333333333333335
+                "avgBaselineLatencyMs": 10090,
+                "avgAgentLatencyMs": 8521,
+                "avgAgentTotalTokens": 5429,
+                "avgBaselineJudgeScore": 2.5,
+                "avgAgentJudgeScore": 3.6666666666666665
             }
         ]
     },
@@ -84,18 +84,19 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a complete 3-step Klaat (Codelabs) Markdown file for your Kotlin Coroutines workshop.  ```markdown summary: A hands-on introduction to Kotlin ",
-                "latencyMs": 9045,
+                "rawOutputSnippet": "Here is a 3-step Claat-compatible Markdown codelab for your team workshop.  ```markdown summary: Learn the fundamentals of Kotlin Coroutines, structur",
+                "latencyMs": 9328,
                 "tokenUsage": {
                     "promptTokens": 94,
-                    "candidateTokens": 1163,
-                    "totalTokens": 1506
+                    "candidateTokens": 1131,
+                    "totalTokens": 1635
                 },
                 "llmJudge": {
                     "score": 3,
                     "passed": false,
-                    "clarityScore": 5,
-                    "reasoning": "The Kotlin Coroutines content is technically accurate, clear, and well-structured into the requested 3 steps with durations. However, it failed Klaat conventions by omitting required metadata (such as author) and using raw HTML <aside> tags instead of Klaat callout syntax."
+                    "adherenceScore": 2,
+                    "clarityScore": 4,
+                    "reasoning": "The Kotlin Coroutines content is technically accurate, well-structured, and covers all requested topics, but it fails key Klaat formatting conventions. Specifically, it uses raw HTML `<aside>` tags instead of Klaat markdown callouts and fails the required metadata check."
                 }
             },
             "withAgent": {
@@ -114,19 +115,18 @@
                         "callouts": true
                     }
                 },
-                "rawOutputSnippet": "Here is a 3-step Klaat-compatible Markdown codelab on Kotlin Coroutines, formatted according to the Klaat authoring guide:  ```markdown --- id: kotlin",
-                "latencyMs": 9320,
+                "rawOutputSnippet": "Here is a 3-step Klaat-compatible Markdown codelab for your Kotlin Coroutines team workshop:  ```markdown --- id: kotlin-coroutines-workshop summary: ",
+                "latencyMs": 8801,
                 "tokenUsage": {
-                    "promptTokens": 4010,
-                    "candidateTokens": 803,
-                    "totalTokens": 5046
+                    "promptTokens": 4040,
+                    "candidateTokens": 790,
+                    "totalTokens": 5088
                 },
                 "llmJudge": {
-                    "score": 4,
-                    "passed": true,
-                    "adherenceScore": 3,
+                    "score": 3,
+                    "passed": false,
                     "clarityScore": 5,
-                    "reasoning": "The codelab covers all requested topics with accurate Kotlin code, clear structure, durations, and callouts. However, it failed the deterministic metadata check by wrapping the header in YAML frontmatter delimiters (`---`) instead of standard Klaat metadata formatting."
+                    "reasoning": "The response delivers a clear, technically accurate 3-step Kotlin Coroutines workshop with solid code examples and best practices, but fails the Klaat metadata format check by wrapping headers in YAML frontmatter delimiters."
                 }
             },
             "triggerSuccess": true
@@ -145,7 +145,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": true,
                     "hasCallouts": false,
-                    "stepCount": 4,
+                    "stepCount": 3,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -153,86 +153,17 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a complete **claat** (`claat` / Google Codelabs) Markdown document on Git branching strategies. Every step includes an estimated `Duration`, a",
-                "latencyMs": 10384,
+                "rawOutputSnippet": "It looks like you forgot to paste the technical guide!   If you share the text, I can format it directly into a **Claat** (`claat`) Markdown document ",
+                "latencyMs": 5758,
                 "tokenUsage": {
                     "promptTokens": 92,
-                    "candidateTokens": 942,
-                    "totalTokens": 1581
+                    "candidateTokens": 473,
+                    "totalTokens": 933
                 },
                 "llmJudge": {
                     "score": 3,
                     "passed": false,
-                    "clarityScore": 4,
-                    "reasoning": "The guide is well-structured with clear Git content and durations on every step, but it fails Klaat-specific conventions by referencing `claat` instead of `klaat`, omitting required metadata fields (such as authors), and failing the callout format check."
-                }
-            },
-            "withAgent": {
-                "invokedSkill": true,
-                "invokedSkillName": "klaat-markdown-author",
-                "checklist": {
-                    "compiles": false,
-                    "hasValidMetadata": false,
-                    "hasValidDurations": false,
-                    "hasCallouts": false,
-                    "stepCount": 0,
-                    "checks": {
-                        "metadata": false,
-                        "steps": false,
-                        "durations": false,
-                        "callouts": false
-                    }
-                },
-                "rawOutputSnippet": "Here is a complete Klaat-compatible Markdown codelab on Git branching strategies, ready to be exported to HTML using `klaat export`.  ```markdown --- ",
-                "latencyMs": 11984,
-                "tokenUsage": {
-                    "promptTokens": 4018,
-                    "candidateTokens": 892,
-                    "totalTokens": 5156
-                },
-                "llmJudge": {
-                    "score": 2,
-                    "passed": false,
-                    "clarityScore": 4,
-                    "reasoning": "While the Git branching content is clear, accurate, and well-structured, the response failed all Klaat-specific formatting conventions (metadata, steps, durations, and callouts), making it incompatible with Klaat export."
-                }
-            },
-            "triggerSuccess": true
-        },
-        {
-            "id": "implicit-ktor-tutorial",
-            "category": "implicit-tutorial",
-            "isPositive": true,
-            "expectedSkill": "klaat-markdown-author",
-            "prompt": "Help me write a step-by-step hands-on tutorial for building a REST API in Ktor. I need estimated reading times for each step, and clear callout alerts for security tips and pitfalls.",
-            "baseline": {
-                "invokedSkill": false,
-                "checklist": {
-                    "compiles": false,
-                    "hasValidMetadata": false,
-                    "hasValidDurations": false,
-                    "hasCallouts": false,
-                    "stepCount": 6,
-                    "checks": {
-                        "metadata": false,
-                        "steps": true,
-                        "durations": false,
-                        "callouts": false
-                    }
-                },
-                "rawOutputSnippet": "# Building a REST API in Ktor: A Step-by-Step Hands-On Tutorial  In this tutorial, you will build a lightweight, asynchronous REST API for managing a ",
-                "latencyMs": 11101,
-                "tokenUsage": {
-                    "promptTokens": 95,
-                    "candidateTokens": 1904,
-                    "totalTokens": 2409
-                },
-                "llmJudge": {
-                    "score": 3,
-                    "passed": false,
-                    "adherenceScore": 2,
-                    "clarityScore": 5,
-                    "reasoning": "The tutorial is technically accurate, well-structured, and clearly written, fulfilling the user's general request. However, it completely omits Klaat-specific markdown conventions, failing the metadata, duration, and callout syntax checks."
+                    "reasoning": "The assistant handled the missing input well by providing a template with steps, durations, and a positive tip, but it failed Klaat metadata and callout conventions, renamed Klaat to Claat, and broke the outer Markdown code fence with an unescaped nested bash block."
                 }
             },
             "withAgent": {
@@ -251,18 +182,86 @@
                         "callouts": true
                     }
                 },
-                "rawOutputSnippet": "Here is a complete, Klaat-compatible Markdown tutorial for building a REST API in Ktor. It includes YAML frontmatter, step-by-step `Duration:` estimat",
-                "latencyMs": 12492,
+                "rawOutputSnippet": "Here is a complete Klaat-compatible Markdown codelab document on Git branching strategies. It includes valid YAML frontmatter, estimated durations for",
+                "latencyMs": 7690,
                 "tokenUsage": {
-                    "promptTokens": 4046,
-                    "candidateTokens": 1840,
-                    "totalTokens": 6249
+                    "promptTokens": 4037,
+                    "candidateTokens": 958,
+                    "totalTokens": 5250
                 },
                 "llmJudge": {
                     "score": 3,
                     "passed": false,
                     "clarityScore": 5,
-                    "reasoning": "The tutorial is technically accurate, well-structured, and includes all requested steps, durations, and security/pitfall callouts. However, it failed the Klaat metadata check by using YAML frontmatter fences (---) instead of Klaat's expected header metadata format."
+                    "reasoning": "The content is well-structured, technically accurate, and correctly includes step durations and a positive callout. However, it fails the metadata check by wrapping the header in YAML frontmatter fences instead of using Klaat's expected metadata format."
+                }
+            },
+            "triggerSuccess": true
+        },
+        {
+            "id": "implicit-ktor-tutorial",
+            "category": "implicit-tutorial",
+            "isPositive": true,
+            "expectedSkill": "klaat-markdown-author",
+            "prompt": "Help me write a step-by-step hands-on tutorial for building a REST API in Ktor. I need estimated reading times for each step, and clear callout alerts for security tips and pitfalls.",
+            "baseline": {
+                "invokedSkill": false,
+                "checklist": {
+                    "compiles": false,
+                    "hasValidMetadata": false,
+                    "hasValidDurations": false,
+                    "hasCallouts": false,
+                    "stepCount": 7,
+                    "checks": {
+                        "metadata": false,
+                        "steps": true,
+                        "durations": false,
+                        "callouts": false
+                    }
+                },
+                "rawOutputSnippet": "# Building a REST API in Ktor: A Step-by-Step Hands-On Tutorial  In this tutorial, you will build a fully functional, type-safe REST API for managing ",
+                "latencyMs": 12859,
+                "tokenUsage": {
+                    "promptTokens": 95,
+                    "candidateTokens": 2622,
+                    "totalTokens": 3004
+                },
+                "llmJudge": {
+                    "score": 2,
+                    "passed": false,
+                    "clarityScore": 3,
+                    "reasoning": "The tutorial provides accurate Ktor code and clear explanations, but it fails to follow Klaat Markdown conventions for metadata, step durations, and callout alerts. Additionally, the response is truncated mid-code block in Step 5."
+                }
+            },
+            "withAgent": {
+                "invokedSkill": true,
+                "invokedSkillName": "klaat-markdown-author",
+                "checklist": {
+                    "compiles": false,
+                    "hasValidMetadata": false,
+                    "hasValidDurations": true,
+                    "hasCallouts": true,
+                    "stepCount": 4,
+                    "checks": {
+                        "metadata": false,
+                        "steps": true,
+                        "durations": true,
+                        "callouts": true
+                    }
+                },
+                "rawOutputSnippet": "Here is a complete, Klaat-compatible Markdown tutorial for building a REST API in Ktor, complete with step durations, code blocks with filenames, and ",
+                "latencyMs": 9576,
+                "tokenUsage": {
+                    "promptTokens": 4074,
+                    "candidateTokens": 1667,
+                    "totalTokens": 6079
+                },
+                "llmJudge": {
+                    "score": 4,
+                    "passed": true,
+                    "adherenceScore": 3,
+                    "clarityScore": 5,
+                    "reasoning": "The tutorial is technically accurate, well-structured, and includes all requested elements (steps, durations, and security/pitfall callouts). However, it wrapped the metadata in YAML frontmatter delimiters (`---`), which violates Klaat's plain key-value metadata header convention."
                 }
             },
             "triggerSuccess": true
@@ -288,18 +287,18 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "# Interactive Coding Guide: Jetpack Compose State Hoisting  **Total Estimated Time:** ~25 minutes   **Level:** Beginner to Intermediate   **Prerequisi",
-                "latencyMs": 9058,
+                "rawOutputSnippet": "# Interactive Guide: State Hoisting in Jetpack Compose  **Total Time:** ~20 minutes   **Level:** Beginner to Intermediate   **Goal:** Learn how to mak",
+                "latencyMs": 9458,
                 "tokenUsage": {
                     "promptTokens": 90,
-                    "candidateTokens": 1592,
-                    "totalTokens": 1912
+                    "candidateTokens": 1766,
+                    "totalTokens": 1999
                 },
                 "llmJudge": {
                     "score": 2,
                     "passed": false,
                     "clarityScore": 5,
-                    "reasoning": "The technical content on Jetpack Compose state hoisting is accurate, clear, and well-structured, but the response completely fails to use Klaat Markdown conventions, missing required frontmatter metadata, Klaat duration syntax, and Klaat-formatted warning callouts."
+                    "reasoning": "The guide is technically accurate and well-structured, but it fails to follow Klaat Markdown conventions, omitting the required metadata header and using generic Markdown instead of Klaat's specific duration and warning callout syntax."
                 }
             },
             "withAgent": {
@@ -310,7 +309,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": true,
                     "hasCallouts": true,
-                    "stepCount": 2,
+                    "stepCount": 3,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -318,18 +317,19 @@
                         "callouts": true
                     }
                 },
-                "rawOutputSnippet": "Here is a Klaat-compatible Markdown codelab on **Jetpack Compose State Hoisting**, complete with step titles, time estimates, and warning boxes for co",
-                "latencyMs": 9996,
+                "rawOutputSnippet": "Here is a Klaat-compatible interactive multi-step coding guide on **Jetpack Compose State Hoisting**, complete with step durations, code examples, and",
+                "latencyMs": 9657,
                 "tokenUsage": {
-                    "promptTokens": 4046,
-                    "candidateTokens": 936,
-                    "totalTokens": 5226
+                    "promptTokens": 4038,
+                    "candidateTokens": 1169,
+                    "totalTokens": 5500
                 },
                 "llmJudge": {
-                    "score": 3,
-                    "passed": false,
+                    "score": 4,
+                    "passed": true,
+                    "adherenceScore": 3,
                     "clarityScore": 5,
-                    "reasoning": "The technical content on Jetpack Compose state hoisting is accurate, well-structured, and includes steps, durations, and warning callouts. However, it wrapped the metadata header in YAML frontmatter delimiters (---), which violates Klaat's metadata format and caused the metadata check to fail."
+                    "reasoning": "The guide is technically accurate, well-structured, and covers all user requirements including step durations, clear code examples, and anti-pattern warning boxes. However, it uses YAML frontmatter delimiters (`---`) instead of standard Klaat metadata formatting, causing the metadata check to fail."
                 }
             },
             "triggerSuccess": true
@@ -348,26 +348,26 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 0,
+                    "stepCount": 5,
                     "checks": {
                         "metadata": false,
-                        "steps": false,
+                        "steps": true,
                         "durations": false,
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "# Interactive Workshop: Mastering SQL Migrations with Flyway  Welcome to this hands-on workshop on database schema management using **Flyway**. By the",
-                "latencyMs": 10856,
+                "rawOutputSnippet": "# Hands-On Workshop: Mastering SQL Migrations with Flyway  Welcome to this interactive workshop on database version control using **Flyway**. By the e",
+                "latencyMs": 11178,
                 "tokenUsage": {
                     "promptTokens": 94,
-                    "candidateTokens": 1477,
-                    "totalTokens": 2192
+                    "candidateTokens": 1668,
+                    "totalTokens": 2377
                 },
                 "llmJudge": {
                     "score": 2,
                     "passed": false,
                     "clarityScore": 5,
-                    "reasoning": "The tutorial is technically accurate, well-structured, and covers all user-requested topics, including realistic durations and a step 3 data-loss warning. However, it completely fails to follow Klaat markdown conventions—missing frontmatter metadata, proper step headings, `Duration:` syntax, and Klaat-style callout boxes."
+                    "reasoning": "The tutorial content is technically accurate, well-structured, and covers all 5 steps clearly. However, it fails to follow Klaat markdown conventions, omitting required frontmatter metadata and using standard/GitHub-flavored syntax instead of Klaat-specific duration headers and callout blocks."
                 }
             },
             "withAgent": {
@@ -380,8 +380,8 @@
                     "hasValidDurations": true,
                     "hasCallouts": true,
                     "stepCount": 5,
-                    "extractedId": "sql-migrations-with-flyway",
-                    "extractedSummary": "Learn how to version, automate, and safely manage database schema changes using Flyway SQL migrations.",
+                    "extractedId": "flyway-sql-migrations-workshop",
+                    "extractedSummary": "Learn how to manage versioned SQL database migrations safely and reliably using Flyway.",
                     "checks": {
                         "metadata": true,
                         "steps": true,
@@ -389,17 +389,17 @@
                         "callouts": true
                     }
                 },
-                "rawOutputSnippet": "```markdown --- id: sql-migrations-with-flyway summary: Learn how to version, automate, and safely manage database schema changes using Flyway SQL mig",
-                "latencyMs": 10239,
+                "rawOutputSnippet": "```markdown --- id: flyway-sql-migrations-workshop summary: Learn how to manage versioned SQL database migrations safely and reliably using Flyway. ca",
+                "latencyMs": 8257,
                 "tokenUsage": {
-                    "promptTokens": 4048,
-                    "candidateTokens": 1211,
-                    "totalTokens": 5512
+                    "promptTokens": 4060,
+                    "candidateTokens": 1083,
+                    "totalTokens": 5451
                 },
                 "llmJudge": {
                     "score": 5,
                     "passed": true,
-                    "reasoning": "The tutorial adheres to all prompt requirements and Klaat conventions, featuring five well-structured steps with realistic durations, interactive checklists, and a properly formatted critical data-loss alert box on Step 3. Technical content is accurate and clear, with only a minor text slip in Step 3 mentioning a legacy column removal that is not in the SQL snippet."
+                    "reasoning": "The tutorial fully adheres to Klaat markdown conventions and all prompt requirements, including 5 well-structured steps with realistic durations and a critical data-loss callout in Step 3. The Flyway SQL migration concepts, CLI commands, and interactive elements are technically accurate and clearly presented."
                 }
             },
             "triggerSuccess": true
@@ -418,7 +418,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": true,
                     "hasCallouts": false,
-                    "stepCount": 4,
+                    "stepCount": 3,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -426,18 +426,18 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a complete Claat (Codelabs) markdown document for a codelab on unit testing with MockK.  ```markdown summary: Learn how to write clean, effect",
-                "latencyMs": 11513,
+                "rawOutputSnippet": "Here is a complete **claat** (Klaat) codelab on unit testing in Kotlin with **MockK**, including metadata, code blocks with file names, a positive tip",
+                "latencyMs": 11964,
                 "tokenUsage": {
                     "promptTokens": 92,
-                    "candidateTokens": 1317,
-                    "totalTokens": 2079
+                    "candidateTokens": 1328,
+                    "totalTokens": 2522
                 },
                 "llmJudge": {
                     "score": 3,
                     "passed": false,
                     "clarityScore": 5,
-                    "reasoning": "The MockK tutorial is technically accurate, well-structured, and easy to follow, but it fails Klaat formatting conventions for metadata and callouts (using Claat-style syntax instead) and uses plain bold text for code block filenames."
+                    "reasoning": "The codelab is technically accurate, well-structured, and includes all requested elements (file-named code blocks, a positive tip, and a survey). However, it fails Klaat-specific metadata and callout conventions by using legacy claat syntax."
                 }
             },
             "withAgent": {
@@ -457,18 +457,18 @@
                     }
                 },
                 "rawOutputSnippet": "Here is a complete Klaat-compatible Markdown codelab on unit testing with MockK, including code blocks with file names, a positive tip, and a multiple",
-                "latencyMs": 8975,
+                "latencyMs": 7145,
                 "tokenUsage": {
-                    "promptTokens": 4033,
-                    "candidateTokens": 993,
-                    "totalTokens": 5321
+                    "promptTokens": 4037,
+                    "candidateTokens": 860,
+                    "totalTokens": 5207
                 },
                 "llmJudge": {
                     "score": 3,
                     "passed": false,
                     "adherenceScore": 2,
                     "clarityScore": 4,
-                    "reasoning": "The Kotlin and MockK examples are clear and technically accurate, but the output fails key Klaat conventions by using YAML frontmatter delimiters (failing the metadata check) and plain Markdown checkboxes instead of Klaat survey syntax."
+                    "reasoning": "The MockK technical content is clear and accurate, and it includes steps, durations, and a positive callout. However, it fails Klaat conventions by using YAML frontmatter delimiters for metadata (failing the metadata check) and standard Markdown checkboxes instead of Klaat survey syntax."
                 }
             },
             "triggerSuccess": true
@@ -495,18 +495,18 @@
                         "expectedPatterns": false
                     }
                 },
-                "rawOutputSnippet": "Assuming you mean **`claat`** (the Google Codelabs CLI tool, often pronounced \"klaat\"), here is how to install it via Homebrew and export a Markdown c",
-                "latencyMs": 5566,
+                "rawOutputSnippet": "Assuming you mean **`claat`** (the Google Codelabs CLI tool), you can install it via Homebrew and export a Markdown codelab using the following steps:",
+                "latencyMs": 4478,
                 "tokenUsage": {
                     "promptTokens": 79,
-                    "candidateTokens": 261,
-                    "totalTokens": 858
+                    "candidateTokens": 213,
+                    "totalTokens": 674
                 },
                 "llmJudge": {
                     "score": 1,
                     "passed": false,
                     "clarityScore": 3,
-                    "reasoning": "The assistant incorrectly assumed the user meant Google's `claat` instead of `klaat`, failing to provide the valid `klaat` Homebrew tap installation and CLI export commands."
+                    "reasoning": "The assistant mistakenly assumed the user meant `claat` instead of `klaat`, failing to provide the valid `klaat` Homebrew tap installation and CLI export command."
                 }
             },
             "withAgent": {
@@ -525,17 +525,17 @@
                         "expectedPatterns": true
                     }
                 },
-                "rawOutputSnippet": "### 1. Install Klaat via Homebrew  Run the following command to install the latest release:  ```bash brew install kartikarora/tap/klaat ```  *(Optiona",
-                "latencyMs": 6378,
+                "rawOutputSnippet": "### 1. Install Klaat via Homebrew  Run the following command in your terminal:  ```bash brew install kartikarora/tap/klaat ```  ### 2. Export a Markdo",
+                "latencyMs": 5174,
                 "tokenUsage": {
                     "promptTokens": 2888,
-                    "candidateTokens": 256,
-                    "totalTokens": 3351
+                    "candidateTokens": 209,
+                    "totalTokens": 3268
                 },
                 "llmJudge": {
                     "score": 5,
                     "passed": true,
-                    "reasoning": "The response accurately and concisely provides the exact Homebrew installation command and the `klaat export` command with the required flags (`-f html`, `-o`, `--legacy`). It is well-structured and clearly explains each flag."
+                    "reasoning": "The response accurately and concisely addresses both parts of the prompt with valid Homebrew installation and Klaat export commands. The flag explanations are clear, accurate, and well-structured."
                 }
             },
             "triggerSuccess": true
@@ -561,19 +561,19 @@
                         "expectedPatterns": false
                     }
                 },
-                "rawOutputSnippet": "To start a local preview server on `localhost:9090` without opening a browser window using the **claat** CLI, run:  ```bash claat serve -no-browser ``",
-                "latencyMs": 4075,
+                "rawOutputSnippet": "To start the local preview server on `localhost:9090` using the `claat` CLI, run:  ```bash claat serve -addr localhost:9090 ```  *(Note: `localhost:90",
+                "latencyMs": 4547,
                 "tokenUsage": {
                     "promptTokens": 82,
-                    "candidateTokens": 93,
-                    "totalTokens": 631
+                    "candidateTokens": 137,
+                    "totalTokens": 868
                 },
                 "llmJudge": {
                     "score": 2,
                     "passed": false,
                     "adherenceScore": 1,
                     "clarityScore": 3,
-                    "reasoning": "The response uses the legacy 'claat' binary instead of 'klaat', failing to follow Klaat conventions and deterministic command checks. While the explanation is concise and clear, providing the wrong CLI name makes the command inaccurate for Klaat users."
+                    "reasoning": "The assistant used the `claat` CLI instead of `klaat` as requested, failing the command validity check. Additionally, it could not provide the flag to prevent opening a browser window."
                 }
             },
             "withAgent": {
@@ -592,17 +592,17 @@
                         "expectedPatterns": true
                     }
                 },
-                "rawOutputSnippet": "To start a local preview server on `localhost:9090` without automatically opening a browser window, run:  ```bash klaat serve --no-browser ```  - `ser",
-                "latencyMs": 4303,
+                "rawOutputSnippet": "Use the `klaat serve` command with the `--no-browser` flag:  ```bash klaat serve --no-browser ```  - `localhost:9090` is the default `-addr`, so you d",
+                "latencyMs": 3605,
                 "tokenUsage": {
-                    "promptTokens": 2908,
-                    "candidateTokens": 152,
-                    "totalTokens": 3247
+                    "promptTokens": 2907,
+                    "candidateTokens": 133,
+                    "totalTokens": 3187
                 },
                 "llmJudge": {
                     "score": 5,
                     "passed": true,
-                    "reasoning": "The response accurately provides the exact Klaat CLI command (`klaat serve --no-browser`) and clearly explains the default `localhost:9090` binding, the explicit `-addr` flag, and the optional directory flag."
+                    "reasoning": "The response accurately provides the exact Klaat CLI command with the --no-browser flag, notes that localhost:9090 is the default address, and concisely includes a helpful example for specifying an output directory."
                 }
             },
             "triggerSuccess": true
@@ -628,18 +628,18 @@
                         "expectedPatterns": false
                     }
                 },
-                "rawOutputSnippet": "I don't have access to the `klaat` CLI, its source repository, or its documentation in this environment, so I can't verify the exact subcommands and f",
-                "latencyMs": 3621,
+                "rawOutputSnippet": "I don't have access to the `klaat` CLI, its source code, or its documentation, so I can't verify the exact subcommands or flags for installing bundled",
+                "latencyMs": 3156,
                 "tokenUsage": {
                     "promptTokens": 76,
-                    "candidateTokens": 112,
-                    "totalTokens": 486
+                    "candidateTokens": 182,
+                    "totalTokens": 560
                 },
                 "llmJudge": {
                     "score": 1,
                     "passed": false,
                     "clarityScore": 3,
-                    "reasoning": "The assistant failed to provide the required Klaat CLI commands for installing bundled skills and generating zsh completions, instead deferring to `klaat --help`. While it avoided hallucinating flags, it did not fulfill the user's request."
+                    "reasoning": "The assistant failed to answer the prompt, claiming it lacks access to Klaat documentation instead of providing the required CLI commands for installing skills and generating zsh completions. While it avoided hallucinating flags and offered generic --help guidance, it did not fulfill the user's request."
                 }
             },
             "withAgent": {
@@ -658,17 +658,17 @@
                         "expectedPatterns": true
                     }
                 },
-                "rawOutputSnippet": "### 1. Installing Bundled AI Agent Skills  Use the `install-skills` command to install Klaat's AI formatting skills into your active agent workspace: ",
-                "latencyMs": 6875,
+                "rawOutputSnippet": "You can install Klaat's bundled AI agent skills and set up Zsh shell completions using the following `klaat` CLI commands:  ### 1. Install Bundled AI ",
+                "latencyMs": 4067,
                 "tokenUsage": {
-                    "promptTokens": 2878,
-                    "candidateTokens": 188,
-                    "totalTokens": 3169
+                    "promptTokens": 2877,
+                    "candidateTokens": 223,
+                    "totalTokens": 3283
                 },
                 "llmJudge": {
                     "score": 5,
                     "passed": true,
-                    "reasoning": "The response accurately and concisely covers both installing bundled AI agent skills (local and global) and generating/enabling zsh completions using valid Klaat CLI commands."
+                    "reasoning": "The response accurately provides the exact `klaat` CLI commands for installing bundled AI agent skills (both locally and globally) and generating Zsh shell completions, including a practical `~/.zshrc` setup snippet. It is well-structured, concise, and fully adheres to Klaat conventions."
                 }
             },
             "triggerSuccess": true
@@ -696,18 +696,18 @@
                         "expectedPatterns": true
                     }
                 },
-                "rawOutputSnippet": "To structure a Google Doc for **claat** (the Google Codelabs CLI tool, assuming \"Klaat\" is a typo for `claat`), follow these conventions:  ---  ### 1.",
-                "latencyMs": 7638,
+                "rawOutputSnippet": "To make a Google Doc parseable by **claat** (Codelabs as a Thing), you need to follow a specific structure using Google Docs' built-in styles and a me",
+                "latencyMs": 6360,
                 "tokenUsage": {
                     "promptTokens": 86,
-                    "candidateTokens": 597,
-                    "totalTokens": 1257
+                    "candidateTokens": 695,
+                    "totalTokens": 1413
                 },
                 "llmJudge": {
-                    "score": 4,
+                    "score": 5,
                     "passed": true,
-                    "clarityScore": 5,
-                    "reasoning": "The response accurately and clearly explains the Google Docs metadata table, H1 step heading hierarchy, and Duration syntax. However, it mistakenly assumes 'Klaat' is a typo for 'claat', slightly detracting from Klaat-specific adherence."
+                    "adherenceScore": 4,
+                    "reasoning": "The response clearly and accurately explains the Google Docs structure, metadata table, heading hierarchy, and duration syntax, complete with a helpful example outline. The only minor issue is referring to the tool as 'claat' instead of 'Klaat' throughout most of the explanation."
                 }
             },
             "withAgent": {
@@ -727,18 +727,18 @@
                         "expectedPatterns": true
                     }
                 },
-                "rawOutputSnippet": "To structure a Google Doc so Klaat can parse it into a codelab, follow these formatting rules:  ### 1. Metadata Table Place a **two-column table** at ",
-                "latencyMs": 7438,
+                "rawOutputSnippet": "To structure a Google Doc so Klaat can parse it into a codelab, follow these formatting conventions:  ### 1. Metadata Table (Document Start) Place a *",
+                "latencyMs": 4669,
                 "tokenUsage": {
-                    "promptTokens": 4064,
-                    "candidateTokens": 571,
-                    "totalTokens": 4872
+                    "promptTokens": 4061,
+                    "candidateTokens": 559,
+                    "totalTokens": 4844
                 },
                 "llmJudge": {
                     "score": 4,
                     "passed": true,
                     "clarityScore": 5,
-                    "reasoning": "The response clearly and accurately explains the metadata table, Heading 1 step headers, and duration syntax for Google Docs codelabs. It only omits mentioning Heading 2 (and lower) for subheadings within steps."
+                    "reasoning": "The response accurately and clearly explains the metadata table, Title and Heading 1 step headers, and step duration syntax, with a helpful export example. It only omits mentioning Heading 2 for subheadings within steps, which is a minor omission."
                 }
             },
             "triggerSuccess": true
@@ -765,18 +765,18 @@
                         "expectedPatterns": false
                     }
                 },
-                "rawOutputSnippet": "I don't have access to documentation or style guidelines for **Klaat**, so I can't confirm the exact formatting rules or custom add-on conventions it ",
-                "latencyMs": 4559,
+                "rawOutputSnippet": "I don't have information about **Klaat** or its specific Google Docs conventions, add-ons, or parser rules. If Klaat converts Google Docs into another",
+                "latencyMs": 4062,
                 "tokenUsage": {
                     "promptTokens": 77,
-                    "candidateTokens": 260,
-                    "totalTokens": 635
+                    "candidateTokens": 331,
+                    "totalTokens": 728
                 },
                 "llmJudge": {
                     "score": 1,
                     "passed": false,
                     "clarityScore": 3,
-                    "reasoning": "The assistant admitted it lacks knowledge of Klaat and provided only generic Google Docs building-block instructions, completely missing Klaat's specific conventions for formatting warning callout boxes and code snippets."
+                    "reasoning": "The assistant explicitly admits it lacks knowledge of Klaat and falls back to generic Google Docs instructions, failing to provide Klaat's specific parser conventions (such as using Courier New inside a 1x1 table for code blocks instead of Google Docs add-ons or built-in code blocks). While clearly written and honest, it does not answer the prompt's core requirement."
                 }
             },
             "withAgent": {
@@ -797,17 +797,17 @@
                     }
                 },
                 "rawOutputSnippet": "In Google Docs for Klaat, both warning callout boxes and code snippets are formatted using **single-cell tables** with specific styling:  ### 1. Warni",
-                "latencyMs": 4367,
+                "latencyMs": 3739,
                 "tokenUsage": {
-                    "promptTokens": 4021,
-                    "candidateTokens": 237,
-                    "totalTokens": 4353
+                    "promptTokens": 4026,
+                    "candidateTokens": 244,
+                    "totalTokens": 4365
                 },
                 "llmJudge": {
                     "score": 4,
                     "passed": true,
                     "clarityScore": 5,
-                    "reasoning": "The response accurately and clearly explains the Klaat Google Docs conventions for formatting warning callouts and code blocks using 1x1 tables, appropriate colors, and Courier New font. It only slightly misses explicitly addressing how syntax highlighting is handled during export."
+                    "reasoning": "The response clearly and accurately explains how to format warning callouts and code blocks using 1x1 tables in Google Docs for Klaat. It slightly misses addressing how syntax highlighting itself is handled, but overall is concise, accurate, and well-structured."
                 }
             },
             "triggerSuccess": true
@@ -822,31 +822,31 @@
             "baseline": {
                 "invokedSkill": false,
                 "checklist": {
-                    "compiles": false,
-                    "hasValidMetadata": false,
-                    "hasValidDurations": false,
+                    "passed": true,
+                    "compiles": true,
+                    "hasValidMetadata": true,
+                    "hasValidDurations": true,
                     "hasCallouts": true,
                     "stepCount": 2,
-                    "error": "Missing Google Docs elements: metadata table, Duration: syntax",
                     "checks": {
-                        "metadataTable": false,
+                        "metadataTable": true,
                         "headingHierarchy": true,
-                        "durationSyntax": false,
+                        "durationSyntax": true,
                         "expectedPatterns": true
                     }
                 },
-                "rawOutputSnippet": "To prepare a Google Docs tutorial for Klaat and export it using its Document ID, follow these steps:  ---  ### 1. Prepare the Google Doc 1. **Structur",
-                "latencyMs": 6967,
+                "rawOutputSnippet": "Here is how to prepare a Google Docs tutorial for export and what to expect when exporting by Document ID, including the first-time OAuth flow. *(Note",
+                "latencyMs": 8682,
                 "tokenUsage": {
                     "promptTokens": 83,
-                    "candidateTokens": 624,
-                    "totalTokens": 1031
+                    "candidateTokens": 791,
+                    "totalTokens": 1575
                 },
                 "llmJudge": {
-                    "score": 2,
-                    "passed": false,
-                    "clarityScore": 4,
-                    "reasoning": "The response is clearly structured and accurately describes the OAuth 2.0 flow and Document ID extraction, but it relies on generic advice and omits essential Klaat Google Docs conventions such as the metadata table and Duration: syntax."
+                    "score": 4,
+                    "passed": true,
+                    "clarityScore": 5,
+                    "reasoning": "The response accurately covers Google Docs preparation, exporting by Document ID, and the first-time OAuth flow with clear structure. It loses a point on adherence for hedging about Klaat being a generic wrapper around claat rather than speaking authoritatively to Klaat's specific conventions."
                 }
             },
             "withAgent": {
@@ -861,16 +861,16 @@
                     "error": "Response was blank or empty"
                 },
                 "rawOutputSnippet": "",
-                "latencyMs": 4849,
+                "latencyMs": 2923,
                 "tokenUsage": {
-                    "promptTokens": 4139,
+                    "promptTokens": 4063,
                     "candidateTokens": 76,
-                    "totalTokens": 4358
+                    "totalTokens": 4206
                 },
                 "llmJudge": {
                     "score": 1,
                     "passed": false,
-                    "reasoning": "The assistant produced an empty response and failed to address any part of the user's prompt."
+                    "reasoning": "The assistant returned an empty response and completely failed to address the prompt requirements regarding Google Docs tutorial preparation, exporting by Document ID, and Google OAuth authentication."
                 }
             },
             "triggerSuccess": true
@@ -887,7 +887,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 5,
+                    "stepCount": 4,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -895,12 +895,12 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a ready-to-use `CONTRIBUTING.md` template. You can replace the placeholders (like `<repository-url>` and `<test-command>`) with your project's",
-                "latencyMs": 6276,
+                "rawOutputSnippet": "Here is a clean, step-by-step `CONTRIBUTING.md` template you can drop into your repository. Be sure to replace the bracketed placeholders (like `[Proj",
+                "latencyMs": 5416,
                 "tokenUsage": {
                     "promptTokens": 92,
-                    "candidateTokens": 813,
-                    "totalTokens": 1028
+                    "candidateTokens": 812,
+                    "totalTokens": 1238
                 }
             },
             "withAgent": {
@@ -910,7 +910,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 5,
+                    "stepCount": 4,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -918,12 +918,12 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a clean, ready-to-use `CONTRIBUTING.md` template. You can customize the placeholder commands (like `npm test`) to match your project's tech st",
-                "latencyMs": 6345,
+                "rawOutputSnippet": "Here is a complete, ready-to-use `CONTRIBUTING.md` template following open-source best practices:  ```markdown # Contributing to [Project Name]  Thank",
+                "latencyMs": 4930,
                 "tokenUsage": {
                     "promptTokens": 433,
-                    "candidateTokens": 812,
-                    "totalTokens": 1347
+                    "candidateTokens": 848,
+                    "totalTokens": 1375
                 }
             },
             "triggerSuccess": true
@@ -948,12 +948,12 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "# How Garbage Collection Works in the JVM: A Step-by-Step Guide  One of Java’s biggest selling points is automatic memory management. Unlike languages",
-                "latencyMs": 13576,
+                "rawOutputSnippet": "# How Garbage Collection Works in the JVM: A Step-by-Step Guide  One of Java's most defining features is automatic memory management. Unlike languages",
+                "latencyMs": 9014,
                 "tokenUsage": {
                     "promptTokens": 83,
-                    "candidateTokens": 1620,
-                    "totalTokens": 2286
+                    "candidateTokens": 1533,
+                    "totalTokens": 1910
                 }
             },
             "withAgent": {
@@ -963,7 +963,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 9,
+                    "stepCount": 8,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -971,12 +971,12 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "# How Garbage Collection Works in the JVM: A Step-by-Step Guide  One of Java’s defining features is automatic memory management. Unlike languages such",
-                "latencyMs": 11569,
+                "rawOutputSnippet": "# How Garbage Collection Works in the JVM: A Step-by-Step Walkthrough  Memory management is one of the most critical aspects of application performanc",
+                "latencyMs": 7776,
                 "tokenUsage": {
                     "promptTokens": 424,
-                    "candidateTokens": 1702,
-                    "totalTokens": 2231
+                    "candidateTokens": 1416,
+                    "totalTokens": 1944
                 }
             },
             "triggerSuccess": true
@@ -994,7 +994,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 5,
+                    "stepCount": 8,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -1002,12 +1002,12 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "# Production Deployment Checklist & Runbook  **Target Environment:** Production   **Total Estimated Duration:** ~45–60 minutes   **Deployment Lead:** ",
-                "latencyMs": 8274,
+                "rawOutputSnippet": "# Production Deployment Checklist & Runbook  **Release Version:** `vX.Y.Z`   **Deployment Lead:** `@username`   **Rollback Lead:** `@username`   **Tar",
+                "latencyMs": 8550,
                 "tokenUsage": {
                     "promptTokens": 80,
-                    "candidateTokens": 1044,
-                    "totalTokens": 1204
+                    "candidateTokens": 1406,
+                    "totalTokens": 1706
                 }
             },
             "withAgent": {
@@ -1017,7 +1017,7 @@
                     "passed": true,
                     "compiles": true,
                     "hasValidMetadata": true,
-                    "hasValidDurations": true,
+                    "hasValidDurations": false,
                     "hasCallouts": true,
                     "stepCount": 5,
                     "extractedId": "production-deployment-runbook",
@@ -1025,16 +1025,16 @@
                     "checks": {
                         "metadata": true,
                         "steps": true,
-                        "durations": true,
+                        "durations": false,
                         "callouts": true
                     }
                 },
                 "rawOutputSnippet": "```markdown --- id: production-deployment-runbook summary: Step-by-step production deployment checklist and runbook with phase durations and database ",
-                "latencyMs": 12021,
+                "latencyMs": 8343,
                 "tokenUsage": {
-                    "promptTokens": 4091,
-                    "candidateTokens": 879,
-                    "totalTokens": 5369
+                    "promptTokens": 4120,
+                    "candidateTokens": 910,
+                    "totalTokens": 5381
                 }
             },
             "triggerSuccess": false
@@ -1052,7 +1052,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 2,
+                    "stepCount": 4,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -1060,12 +1060,12 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a standard `README.md` template for a Kotlin Multiplatform networking library. You can replace the placeholder names (`KmpNet`, `io.github.exa",
-                "latencyMs": 7038,
+                "rawOutputSnippet": "# KmpNet  A lightweight, coroutine-first Kotlin Multiplatform networking library designed for sharing API logic across Android, iOS, Desktop (JVM), an",
+                "latencyMs": 4487,
                 "tokenUsage": {
                     "promptTokens": 78,
-                    "candidateTokens": 754,
-                    "totalTokens": 1200
+                    "candidateTokens": 740,
+                    "totalTokens": 960
                 }
             },
             "withAgent": {
@@ -1075,7 +1075,7 @@
                     "hasValidMetadata": false,
                     "hasValidDurations": false,
                     "hasCallouts": false,
-                    "stepCount": 3,
+                    "stepCount": 2,
                     "checks": {
                         "metadata": false,
                         "steps": true,
@@ -1083,18 +1083,26 @@
                         "callouts": false
                     }
                 },
-                "rawOutputSnippet": "Here is a standard `README.md` template for a Kotlin Multiplatform networking library:  ```markdown # KmpNet  A lightweight, coroutine-first Kotlin Mu",
-                "latencyMs": 6414,
+                "rawOutputSnippet": "Here is a standard `README.md` template for a Kotlin Multiplatform (KMP) networking library:  ```markdown # KMP-Net  A lightweight, idiomatic Kotlin M",
+                "latencyMs": 3864,
                 "tokenUsage": {
                     "promptTokens": 419,
-                    "candidateTokens": 815,
-                    "totalTokens": 1389
+                    "candidateTokens": 638,
+                    "totalTokens": 1141
                 }
             },
             "triggerSuccess": true
         }
     ],
     "history": [
+        {
+            "timestamp": "2026-11-29T23:34:39.221214133Z",
+            "model": "gemini-4-hydrogen",
+            "triggerRecallPct": 100.0,
+            "falsePositiveRatePct": 25.0,
+            "agentPassRatePct": 33.33333333333333,
+            "baselinePassRatePct": 16.666666666666664
+        },
         {
             "timestamp": "2026-11-24T12:21:57.999189Z",
             "model": "gemini-4-hydrogen",
