@@ -184,10 +184,11 @@ class HtmlRendererTest {
         renderer.render(codelab, tempDir)
 
         val content = File(tempDir, "test/index.html").readText()
-        assertTrue(content.contains("<pre>"))
+        assertTrue(content.contains("<pre data-copy-ready=\"true\">"))
         assertTrue(content.contains("<code"))
         assertTrue(content.contains("language-kotlin"))
-        assertTrue(content.contains("fun main()"))
+        assertTrue(content.contains("data-highlighted=\"true\""))
+        assertTrue(content.contains("""<span class="k">fun</span> <span class="nf">main</span>()"""))
     }
 
     @Test
@@ -228,7 +229,9 @@ class HtmlRendererTest {
 
         val content = File(tempDir, "test/index.html").readText()
         assertTrue(content.contains("devsite-terminal"))
-        assertTrue(content.contains("npm install"))
+        assertTrue(content.contains("data-highlighted=\"true\""))
+        assertTrue(content.contains("npm"))
+        assertTrue(content.contains("install"))
     }
 
     @Test
@@ -436,7 +439,8 @@ class HtmlRendererTest {
         renderer.render(codelab, tempDir)
 
         val content = File(tempDir, "test/index.html").readText()
-        assertTrue(content.contains("klaat-kodelab-survey"))
+        assertTrue(content.contains("klaat-survey"))
+        assertTrue(content.contains("data-survey-id="))
         assertTrue(content.contains("What do you think?"))
         assertTrue(content.contains("klaat-radio-label"))
         assertTrue(content.contains("Great"))
@@ -495,8 +499,26 @@ class HtmlRendererTest {
         assertTrue(jsonContent.contains("\"title\": \"Title\""))
         assertTrue(jsonContent.contains("\"summary\": \"Test Summary\""))
         assertTrue(jsonContent.contains("\"duration\": 5"))
+        assertTrue(jsonContent.contains("\"totalSteps\": 1"))
         assertTrue(jsonContent.contains("\"feedback\": \"https://feedback.com\""))
         assertTrue(jsonContent.contains("\"mainga\": \"UA-12345\""))
+    }
+
+    @Test
+    fun `test totalSteps in codelab JSON with multiple steps and empty steps`() {
+        // Test empty steps
+        val emptyCodelab = Codelab("empty-test", "Empty", steps = emptyList())
+        renderer.render(emptyCodelab, tempDir)
+        val emptyJson = File(tempDir, "empty-test/codelab.json").readText()
+        assertTrue(emptyJson.contains("\"totalSteps\": 0"), "Empty codelab should have totalSteps: 0")
+
+        // Test multiple steps
+        val multiSteps = (1..5).map { Step("Step $it", listOf(Node.Text("Content $it")), duration = it) }
+        val multiCodelab = Codelab("multi-test", "Multi", steps = multiSteps)
+        renderer.render(multiCodelab, tempDir)
+        val multiJson = File(tempDir, "multi-test/codelab.json").readText()
+        assertTrue(multiJson.contains("\"totalSteps\": 5"), "Multi-step codelab should have totalSteps: 5")
+        assertTrue(multiJson.contains("\"duration\": 15"), "Duration should sum step durations (1+2+3+4+5=15)")
     }
 
     @Test
@@ -654,7 +676,7 @@ class HtmlRendererTest {
         renderer.render(codelab, tempDir)
 
         val content = File(tempDir, "test/index.html").readText()
-        assertTrue(content.contains("<code class=\" language-kotlin\">// ❌ User hears &quot;button&quot;, they don&#39;t know what it does\nfun test() {}</code>"))
+        assertTrue(content.contains("""<code class="language-kotlin" data-highlighted="true"><span class="c">// ❌ User hears &quot;button&quot;, they don&#39;t know what it does</span>""" + "\n" + """<span class="k">fun</span> <span class="nf">test</span>() {}</code>"""))
     }
 
     @Test
@@ -736,51 +758,52 @@ class HtmlRendererTest {
     }
 
     @Test
-    fun `test render default brand fonts includes Albert Sans`() {
+    fun `test render default brand fonts includes Chivo`() {
         val codelab = createSimpleCodlab()
         renderer.render(codelab, tempDir)
 
         val content = File(tempDir, "${codelab.id}/index.html").readText()
-        assertTrue(content.contains("family=Albert+Sans"))
+        assertTrue(content.contains("family=Chivo"))
     }
 
     @Test
-    fun `test render HTML format uses CDN urls and does not create codelab-elements`() {
+    fun `test render HTML format uses brand 2_0_0 CDN urls without klaat-elements`() {
         val codelab = createSimpleCodlab()
         renderer.render(codelab, tempDir)
 
         val content = File(tempDir, "${codelab.id}/index.html").readText()
-        assertTrue(content.contains("https://distribute.kartikarora.me/css/klaat-elements.css"))
-        assertTrue(content.contains("https://distribute.kartikarora.me/js/klaat-elements.js"))
+        assertTrue(content.contains("https://distribute.kartikarora.me/css/kartikarora.2.0.0.css"))
+        assertTrue(content.contains("https://distribute.kartikarora.me/js/kartikarora.2.0.0.js"))
+        assertFalse(content.contains("klaat-elements.css"))
+        assertFalse(content.contains("klaat-elements.js"))
+        assertFalse(content.contains("<klaat-kodelab"))
 
         val elementsDir = File(tempDir, "codelab-elements")
         assertFalse(elementsDir.exists())
     }
 
     @Test
-    fun `test render offline format bundles css and js into codelab subdirectories`() {
+    fun `test render offline format bundles brand css and js into codelab subdirectories`() {
         val codelab = createSimpleCodlab()
         val offlineRenderer = OfflineRenderer()
         offlineRenderer.render(codelab, tempDir)
 
         val codelabDir = File(tempDir, codelab.id)
-        val cssFile = File(codelabDir, "css/klaat-elements.css")
-        val jsFile = File(codelabDir, "js/klaat-elements.js")
         val bridgeFile = File(codelabDir, "js/klaat-bridge.js")
-        val brandCssFile = File(codelabDir, "css/kartikarora.1.8.0.css")
-        val brandJsFile = File(codelabDir, "js/kartikarora.1.8.0.js")
+        val brandCssFile = File(codelabDir, "css/kartikarora.2.0.0.css")
+        val brandJsFile = File(codelabDir, "js/kartikarora.2.0.0.js")
 
-        assertTrue(cssFile.exists(), "css/klaat-elements.css should exist in codelab folder")
-        assertTrue(jsFile.exists(), "js/klaat-elements.js should exist in codelab folder")
         assertTrue(bridgeFile.exists(), "js/klaat-bridge.js should exist in codelab folder")
-        assertTrue(brandCssFile.exists(), "css/kartikarora.1.8.0.css should exist in codelab folder")
-        assertTrue(brandJsFile.exists(), "js/kartikarora.1.8.0.js should exist in codelab folder")
+        assertTrue(brandCssFile.exists(), "css/kartikarora.2.0.0.css should exist in codelab folder")
+        assertTrue(brandJsFile.exists(), "js/kartikarora.2.0.0.js should exist in codelab folder")
+        assertFalse(File(codelabDir, "css/klaat-elements.css").exists(), "klaat-elements.css should no longer be bundled")
+        assertFalse(File(codelabDir, "js/klaat-elements.js").exists(), "klaat-elements.js should no longer be bundled")
 
         val indexHtml = File(codelabDir, "index.html").readText()
-        assertTrue(indexHtml.contains("""href="css/klaat-elements.css""""))
-        assertTrue(indexHtml.contains("""src="js/klaat-elements.js""""))
-        assertTrue(indexHtml.contains("""href="css/kartikarora.1.8.0.css""""))
-        assertTrue(indexHtml.contains("""src="js/kartikarora.1.8.0.js""""))
+        assertFalse(indexHtml.contains("klaat-elements.css"))
+        assertFalse(indexHtml.contains("klaat-elements.js"))
+        assertTrue(indexHtml.contains("""href="css/kartikarora.2.0.0.css""""))
+        assertTrue(indexHtml.contains("""src="js/kartikarora.2.0.0.js""""))
     }
 
     @Test
@@ -821,7 +844,7 @@ class HtmlRendererTest {
         renderer.render(codelab, tempDir)
 
         val indexHtml = File(tempDir, "${codelab.id}/index.html").readText()
-        assertTrue(indexHtml.contains("""slot="footer""""))
+        assertTrue(indexHtml.contains("studio-footer"))
         assertTrue(indexHtml.contains("kodelab-footer"))
         assertTrue(indexHtml.contains("Codelab generated using"))
         assertTrue(indexHtml.contains("""<a href="https://klaat.kartikarora.me" target="_blank" rel="noopener">Klaat</a>"""))
@@ -845,6 +868,129 @@ class HtmlRendererTest {
         renderer.render(codelabWithMetadata, tempDir, footer = "Custom CLI Footer")
         val indexHtmlOverridden = File(tempDir, "${codelabWithMetadata.id}/index.html").readText()
         assertTrue(indexHtmlOverridden.contains("Custom CLI Footer"))
+    }
+
+    @Test
+    fun `test render headings with inline code formatting`() {
+        val codelab = Codelab(
+            id = "heading-code-test",
+            title = "Heading Code Test",
+            steps = listOf(
+                Step(
+                    "Step 1",
+                    listOf(
+                        Node.Heading(
+                            level = 3,
+                            content = "Configure `MainActivity` class",
+                            nodes = listOf(
+                                Node.Text("Configure "),
+                                Node.Text("MainActivity", code = true),
+                                Node.Text(" class")
+                            )
+                        ),
+                        Node.Heading(
+                            level = 4,
+                            content = "Documentation",
+                            link = "https://example.com/docs",
+                            nodes = listOf(
+                                Node.Text("Read "),
+                                Node.Text("API", code = true),
+                                Node.Text(" docs")
+                            )
+                        )
+                    )
+                )
+            )
+        )
+
+        renderer.render(codelab, tempDir)
+        val indexHtml = File(tempDir, "${codelab.id}/index.html").readText()
+
+        assertTrue(indexHtml.contains("<h3>Configure <code>MainActivity</code> class</h3>"))
+        assertTrue(indexHtml.contains("""<h4><a href="https://example.com/docs" target="_blank">Read <code>API</code> docs</a></h4>"""))
+    }
+
+    @Test
+    fun `test render HTML format with legacy flag uses klaat-elements`() {
+        val codelab = Codelab(
+            id = "legacy-test",
+            title = "Legacy Test Codelab",
+            steps = listOf(
+                Step("Introduction", listOf(
+                    Node.Text("Welcome"),
+                    Node.Survey("What is your level?", listOf("Beginner", "Expert")),
+                    Node.CommandBlock("echo hello")
+                ), duration = 5)
+            )
+        )
+        renderer.render(codelab, tempDir, legacy = true)
+
+        val content = File(tempDir, "${codelab.id}/index.html").readText()
+        assertTrue(content.contains("https://distribute.kartikarora.me/css/klaat-elements.css"))
+        assertTrue(content.contains("https://distribute.kartikarora.me/js/klaat-elements.js"))
+        assertTrue(content.contains("<klaat-kodelab"))
+        assertTrue(content.contains("<klaat-kodelab-step"))
+        assertTrue(content.contains("<klaat-kodelab-survey"))
+        assertFalse(content.contains("studio-body"))
+    }
+
+    @Test
+    fun `test render offline format with legacy flag bundles klaat-elements`() {
+        val codelab = createSimpleCodlab()
+        val offlineRenderer = OfflineRenderer()
+        offlineRenderer.render(codelab, tempDir, legacy = true)
+
+        val codelabDir = File(tempDir, codelab.id)
+        val legacyCssFile = File(codelabDir, "css/klaat-elements.css")
+        val legacyJsFile = File(codelabDir, "js/klaat-elements.js")
+        assertTrue(legacyCssFile.exists(), "klaat-elements.css should be bundled in legacy offline mode")
+        assertTrue(legacyJsFile.exists(), "klaat-elements.js should be bundled in legacy offline mode")
+
+        val indexHtml = File(codelabDir, "index.html").readText()
+        assertTrue(indexHtml.contains("""href="css/klaat-elements.css""""))
+        assertTrue(indexHtml.contains("""src="js/klaat-elements.js""""))
+        assertTrue(indexHtml.contains("<klaat-kodelab"))
+    }
+
+    @Test
+    fun `test render code block includes language label in modern mode and omits in legacy mode`() {
+        val codelab = Codelab(
+            id = "code-lang-test",
+            title = "Code Language Label Test",
+            steps = listOf(
+                Step(
+                    "Code Examples",
+                    listOf(
+                        Node.CodeBlock(code = "fun main() {}", language = "kotlin"),
+                        Node.CodeBlock(code = "plain text", language = ""),
+                        Node.CodeBlock(code = "# Title", language = "markdown:examples/demo.md")
+                    )
+                )
+            )
+        )
+
+        renderer.render(codelab, tempDir, legacy = false)
+        val modernHtml = File(tempDir, "${codelab.id}/index.html").readText()
+        assertTrue(modernHtml.contains("""<span class="code-lang">kotlin</span>"""))
+        assertTrue(modernHtml.contains("""<span class="code-lang">markdown</span>"""))
+        assertFalse(modernHtml.contains("""<span class="code-lang"></span>"""))
+
+        renderer.render(codelab, tempDir, legacy = true)
+        val legacyHtml = File(tempDir, "${codelab.id}/index.html").readText()
+        assertFalse(legacyHtml.contains("""class="code-lang""""))
+    }
+
+    @Test
+    fun `test render HTML defines neo brutalist stepper buttons and border strong token`() {
+        val codelab = createSimpleCodlab()
+        renderer.render(codelab, tempDir, legacy = false)
+
+        val content = File(tempDir, "${codelab.id}/index.html").readText()
+        assertTrue(content.contains("--border-strong: var(--color-rule-strong);"))
+        assertTrue(content.contains(".codelab-controls #previous-step"))
+        assertTrue(content.contains(".codelab-controls #next-step"))
+        assertTrue(content.contains("box-shadow: 4px 4px 0 var(--color-rule-strong);"))
+        assertTrue(content.contains("box-shadow: 6px 6px 0 var(--color-signal-secondary);"))
     }
 
     private fun createSimpleCodlab(): Codelab {

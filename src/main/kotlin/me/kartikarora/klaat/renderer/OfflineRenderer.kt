@@ -4,8 +4,8 @@ import me.kartikarora.klaat.core.Codelab
 import java.io.File
 
 /**
- * Renders a Codelab to offline HTML format using the modern <klaat-kodelab> component suite,
- * bundling all CSS and JS assets locally into /css and /js directories.
+ * Renders a Codelab to offline HTML format, bundling the brand CSS/JS and
+ * custom-CSS bridge assets locally into /css and /js directories.
  */
 class OfflineRenderer {
 
@@ -20,7 +20,8 @@ class OfflineRenderer {
         customCss: String? = null,
         favicon: String? = null,
         googleFonts: String? = null,
-        footer: String? = null
+        footer: String? = null,
+        legacy: Boolean = false
     ) {
         val codelabDir = File(outputDir, codelab.id)
         codelabDir.mkdirs()
@@ -29,11 +30,11 @@ class OfflineRenderer {
         val effectivePrefix = if (!prefix.isNullOrEmpty()) {
             prefix
         } else {
-            copyAssets(codelabDir, customCss)
+            copyAssets(codelabDir, customCss, legacy)
             ""
         }
 
-        // Render using the modern HTML renderer with local or specified prefix
+        // Render using the HTML renderer with local or specified prefix
         htmlRenderer.render(
             codelab = codelab,
             outputDir = outputDir,
@@ -43,35 +44,37 @@ class OfflineRenderer {
             customCss = customCss,
             favicon = favicon,
             googleFonts = googleFonts,
-            footer = footer
+            footer = footer,
+            legacy = legacy
         )
     }
 
-    private fun copyAssets(codelabDir: File, customCss: String? = null) {
+    private fun copyAssets(codelabDir: File, customCss: String? = null, legacy: Boolean = false) {
         val cssDir = File(codelabDir, "css")
         val jsDir = File(codelabDir, "js")
         cssDir.mkdirs()
         jsDir.mkdirs()
 
-        // Copy Klaat assets from resources
-        val cssResource = javaClass.getResourceAsStream("/assets/klaat-elements.css")
-        if (cssResource != null) {
-            File(cssDir, "klaat-elements.css").writeBytes(cssResource.readBytes())
-        }
-
-        val jsResource = javaClass.getResourceAsStream("/assets/klaat-elements.js")
-        if (jsResource != null) {
-            File(jsDir, "klaat-elements.js").writeBytes(jsResource.readBytes())
-        }
-
+        // Copy Klaat bridge asset from resources (used when customCssUrl is set)
         val bridgeResource = javaClass.getResourceAsStream("/assets/klaat-bridge.js")
         if (bridgeResource != null) {
             File(jsDir, "klaat-bridge.js").writeBytes(bridgeResource.readBytes())
         }
 
-        // Copy or fetch brand assets (kartikarora.1.8.0.css / js) for offline consumption
-        copyOrDownloadAsset("https://distribute.kartikarora.me/css/kartikarora.1.8.0.css", "/assets/kartikarora.1.8.0.css", File(cssDir, "kartikarora.1.8.0.css"))
-        copyOrDownloadAsset("https://distribute.kartikarora.me/js/kartikarora.1.8.0.js", "/assets/kartikarora.1.8.0.js", File(jsDir, "kartikarora.1.8.0.js"))
+        if (legacy) {
+            val legacyCss = javaClass.getResourceAsStream("/assets/klaat-elements.css")
+            if (legacyCss != null) {
+                File(cssDir, "klaat-elements.css").writeBytes(legacyCss.readBytes())
+            }
+            val legacyJs = javaClass.getResourceAsStream("/assets/klaat-elements.js")
+            if (legacyJs != null) {
+                File(jsDir, "klaat-elements.js").writeBytes(legacyJs.readBytes())
+            }
+        }
+
+        // Copy or fetch brand assets (kartikarora.2.0.0.css / js) for offline consumption
+        copyOrDownloadAsset("https://distribute.kartikarora.me/css/kartikarora.2.0.0.css", "/assets/kartikarora.2.0.0.css", File(cssDir, "kartikarora.2.0.0.css"))
+        copyOrDownloadAsset("https://distribute.kartikarora.me/js/kartikarora.2.0.0.js", "/assets/kartikarora.2.0.0.js", File(jsDir, "kartikarora.2.0.0.js"))
 
         // Copy custom CSS if provided and it's a local file
         val customCssFile = customCss?.let { File(it) }

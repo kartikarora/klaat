@@ -108,10 +108,11 @@ class MarkdownRenderer {
 
     private fun renderHeading(node: Node.Heading): String {
         val hashes = "#".repeat(node.level)
+        val contentText = if (node.nodes.isNotEmpty()) renderStepContent(node.nodes).trim() else node.content
         return if (node.link != null) {
-            "$hashes [${ node.content}](${node.link})"
+            "$hashes [$contentText](${node.link})"
         } else {
-            "$hashes ${node.content}"
+            "$hashes $contentText"
         }
     }
 
@@ -235,6 +236,7 @@ class MarkdownRenderer {
             appendLine("""  "mainga": "",""")
             appendLine("""  "updated": "${Instant.ofEpochMilli(codelab.lastUpdated)}",""")
             appendLine("""  "id": "${escapeJson(codelab.id)}",""")
+            appendLine("""  "totalSteps": ${codelab.steps.size},""")
             appendLine("""  "title": "${escapeJson(codelab.title)}",""")
             appendLine("""  "summary": "${escapeJson(codelab.summary)}",""")
             appendLine("""  "source": "${escapeJson(codelab.metadata.source)}",""")

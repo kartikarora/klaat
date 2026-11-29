@@ -17,6 +17,47 @@ class MarkdownParserTest {
     private val parser = MarkdownParser()
 
     @Test
+    fun `test flexmark reference image`() {
+        val md = """
+            # Test
+            
+            ## Step 1
+            
+            ![alt text][image1]
+            
+            [image1]: <https://example.com/pic.png>
+        """.trimIndent()
+        val doc = parser.parse(ByteArrayInputStream(md.toByteArray()))
+        val images = doc.steps.flatMap { it.content }.flatMap { node ->
+            when (node) {
+                is Node.Image -> listOf(node)
+                is Node.Paragraph -> node.nodes.filterIsInstance<Node.Image>()
+                else -> emptyList()
+            }
+        }
+        assertEquals(1, images.size)
+        assertEquals("https://example.com/pic.png", images[0].src)
+        assertEquals("alt text", images[0].alt)
+    }
+
+    @Test
+    fun `test parse large base64 data URI without stack overflow`() {
+        val file = File("examples/gemini-reusme-reviewer.md")
+        val codelab = parser.parse(file)
+        assertNotNull(codelab)
+        assertTrue(codelab.steps.isNotEmpty())
+        val images = codelab.steps.flatMap { it.content }.flatMap { node ->
+            when (node) {
+                is Node.Image -> listOf(node)
+                is Node.Paragraph -> node.nodes.filterIsInstance<Node.Image>()
+                else -> emptyList()
+            }
+        }
+        assertTrue(images.isNotEmpty())
+        assertTrue(images.any { it.src.startsWith("data:image/") })
+    }
+
+    @Test
     fun `test parse simple markdown with title and one step`() {
         val markdown = """
             # My Codelab
@@ -1154,7 +1195,41 @@ class MarkdownParserTest {
         if (startIdx != -1 && endIdx != -1) {
             println("RENDERED SURVEY HTML:\n" + html.substring(startIdx, endIdx))
         }
-        assertTrue(html.contains("<klaat-kodelab-survey"))
+        assertTrue(html.contains("""class="klaat-survey""""))
+    }
+
+    @Test
+    fun `test parse headings with inline code and formatting`() {
+        val markdown = """
+            # Codelab Title
+
+            ## Step 1
+
+            ### Use `MyClass` in Kotlin
+
+            #### Run `gradle build` with **bold** and *italic*
+        """.trimIndent()
+
+        val codelab = parser.parse(ByteArrayInputStream(markdown.toByteArray()))
+        val step = codelab.steps.first()
+        val headings = step.content.filterIsInstance<Node.Heading>()
+
+        assertEquals(2, headings.size)
+
+        val h3 = headings[0]
+        assertEquals(3, h3.level)
+        assertEquals("Use `MyClass` in Kotlin", h3.content)
+        assertTrue(h3.nodes.isNotEmpty())
+        assertEquals(3, h3.nodes.size)
+        assertEquals(Node.Text("Use "), h3.nodes[0])
+        assertEquals(Node.Text("MyClass", code = true), h3.nodes[1])
+        assertEquals(Node.Text(" in Kotlin"), h3.nodes[2])
+
+        val h4 = headings[1]
+        assertEquals(4, h4.level)
+        assertTrue(h4.nodes.any { it is Node.Text && it.code && it.content == "gradle build" })
+        assertTrue(h4.nodes.any { it is Node.Text && it.bold && it.content == "bold" })
+        assertTrue(h4.nodes.any { it is Node.Text && it.italic && it.content == "italic" })
     }
 }
 }

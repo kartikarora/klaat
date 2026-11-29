@@ -50,6 +50,8 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation(libs.mockk)
+    testImplementation(libs.ktor.client.core)
+    testImplementation(libs.ktor.client.cio)
 }
 
 kotlin {
@@ -70,6 +72,7 @@ tasks.test {
 }
 
 tasks.named<ProcessResources>("processResources") {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     inputs.dir(layout.projectDirectory.dir("skills"))
     inputs.dir(layout.projectDirectory.dir("examples"))
     // Package distributable skills directly from root skills/ directory
@@ -81,6 +84,16 @@ tasks.named<ProcessResources>("processResources") {
     from(layout.projectDirectory.dir("examples")) {
         into("demo")
         include("feature-showcase.md", "images/klaat.png")
+    }
+    // Fall back to fake credentials when no real gcp_credentials.json is present
+    // so contributors can build without setting up a Google Cloud project.
+    val hasResourceCreds = layout.projectDirectory.file("src/main/resources/credentials/gcp_credentials.json").asFile.exists()
+    val hasRootCreds = layout.projectDirectory.file("gcp_credentials.json").asFile.exists()
+    if (!hasResourceCreds && !hasRootCreds) {
+        from(layout.projectDirectory.file("gcp_credentials.fake.json")) {
+            into("credentials")
+            rename { "gcp_credentials.json" }
+        }
     }
 }
 
@@ -206,6 +219,9 @@ graalvmNative {
             buildArgs.add("--enable-url-protocols=http,https")
             buildArgs.add("--enable-native-access=ALL-UNNAMED")
 
+            // Debug symbols only enabled for dev builds (not for production)
+            debug.set(isDevBuild)
+
             // Required for reflection used by libraries
             buildArgs.add("--initialize-at-build-time=kotlin,kotlinx,org.slf4j,ch.qos.logback,com.vladsch.flexmark,org.xml.sax")
             buildArgs.add("--initialize-at-run-time=io.ktor,io.netty,org.eclipse.jetty")
@@ -237,6 +253,37 @@ tasks.register("printClasspath") {
     doLast {
         println(sourceSets.main.get().runtimeClasspath.asPath)
     }
+}
+
+tasks.register<JavaExec>("serveDocs") {
+    group = "application"
+    description = "Serves the documentation site locally from docs/ using Klaat preview server"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("me.kartikarora.klaat.MainKt")
+    args = listOf("serve", "-d", layout.projectDirectory.dir("docs").asFile.absolutePath)
+
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(25))
+        vendor.set(JvmVendorSpec.GRAAL_VM)
+    })
+}
+
+tasks.register<JavaExec>("evalSkills") {
+    group = "verification"
+    description = "Evaluates AI agent skills autonomous invocation and adherence against Klaat compiler using live Gemini API"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("me.kartikarora.klaat.evals.SkillEvalRunnerKt")
+
+    systemProperty("klaat.eval.docs.json.path", layout.projectDirectory.file("docs/docs/eval-report.json").asFile.absolutePath)
+    systemProperty("klaat.eval.dataset.path", layout.projectDirectory.file("evals/dataset.json").asFile.absolutePath)
+    systemProperty("klaat.eval.report.path", layout.buildDirectory.file("reports/evals/eval-report.json").get().asFile.absolutePath)
+    systemProperty("klaat.eval.summary.path", layout.buildDirectory.file("reports/evals/eval-summary.md").get().asFile.absolutePath)
+    project.findProperty("updateDocs")?.toString()?.let { systemProperty("klaat.eval.updateDocs", it) }
+
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(25))
+        vendor.set(JvmVendorSpec.GRAAL_VM)
+    })
 }
 
 // Print build info

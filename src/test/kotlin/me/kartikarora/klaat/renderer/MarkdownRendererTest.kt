@@ -396,8 +396,20 @@ class MarkdownRendererTest {
         assertTrue(jsonContent.contains("\"id\": \"test\""))
         assertTrue(jsonContent.contains("\"title\": \"Title\""))
         assertTrue(jsonContent.contains("\"summary\": \"Summary\""))
+        assertTrue(jsonContent.contains("\"totalSteps\": 0"))
         assertTrue(jsonContent.contains("\"category\": [\"Android\"]"))
         assertTrue(jsonContent.contains("\"authors\": [\"Author\"]"))
+    }
+
+    @Test
+    fun `test totalSteps in markdown codelab JSON with multiple steps`() {
+        val steps = (1..7).map { Step("Step $it", listOf(Node.Text("Content $it")), duration = 2) }
+        val codelab = Codelab("multi-md-test", "Title", steps = steps)
+
+        renderer.render(codelab, tempDir)
+
+        val jsonContent = File(tempDir, "multi-md-test/codelab.json").readText()
+        assertTrue(jsonContent.contains("\"totalSteps\": 7"), "Multi-step markdown codelab should have totalSteps: 7")
     }
 
     @Test
@@ -523,6 +535,45 @@ class MarkdownRendererTest {
         assertTrue(content.contains(":---:"))
         assertTrue(content.contains("---:"))
         assertTrue(content.contains("| Kotlin | 2.0 | Stable |"))
+    }
+
+    @Test
+    fun `test render headings with inline code formatting`() {
+        val codelab = Codelab(
+            id = "heading-code-md-test",
+            title = "Heading Code MD Test",
+            steps = listOf(
+                Step(
+                    "Step 1",
+                    listOf(
+                        Node.Heading(
+                            level = 3,
+                            content = "Fallback Content",
+                            nodes = listOf(
+                                Node.Text("Use "),
+                                Node.Text("MyService", code = true),
+                                Node.Text(" here")
+                            )
+                        ),
+                        Node.Heading(
+                            level = 4,
+                            content = "Link Heading",
+                            link = "https://example.com",
+                            nodes = listOf(
+                                Node.Text("Visit "),
+                                Node.Text("Doc", code = true)
+                            )
+                        )
+                    )
+                )
+            )
+        )
+
+        renderer.render(codelab, tempDir)
+        val indexMd = File(tempDir, "${codelab.id}/index.md").readText()
+
+        assertTrue(indexMd.contains("### Use `MyService` here"))
+        assertTrue(indexMd.contains("#### [Visit `Doc`](https://example.com)"))
     }
 
     private fun createSimpleCodlab(): Codelab {

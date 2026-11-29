@@ -23,17 +23,19 @@
 
 ### Homebrew (Recommended for macOS & Linux)
 
-```bash
-brew tap kartikarora/klaat
-brew install klaat
-```
-
-Get snapshot builds (latest from develop):
+Install the stable release:
 
 ```bash
-brew tap kartikarora/klaat-snapshots
-brew install klaat-snapshot
+brew install kartikarora/tap/klaat
 ```
+
+Or install snapshot builds (latest from develop):
+
+```bash
+brew install kartikarora/tap/klaat-snapshot
+```
+
+> **Note:** The dedicated taps `kartikarora/klaat` (`homebrew-klaat`) and `kartikarora/klaat-snapshots` (`homebrew-klaat-snapshots`) have been deprecated and archived. All formulas are now unified under `kartikarora/tap` (`homebrew-tap`).
 
 ### Download Binary
 
@@ -187,11 +189,15 @@ Options:
   -pass_metadata TEXT     Comma-delimited list of metadata keys to preserve in output
   -auth TEXT              OAuth2 token to use for Google Docs API authentication
   -e TEXT                 Codelab environment filter [default: web]
+  --legacy                Export using legacy klaat-elements custom elements (<klaat-kodelab>)
   -h, --help              Show help
 
 Examples:
-  # Export Markdown file to HTML
+  # Export Markdown file to HTML (modern Brand Studio UI)
   klaat-snapshot export tutorial.md
+
+  # Export Markdown file using legacy klaat-elements
+  klaat-snapshot export --legacy tutorial.md
 
   # Export Google Doc with custom output directory
   klaat-snapshot export 1ABC-YOUR-DOC-ID -o ./output
@@ -199,6 +205,12 @@ Examples:
   # Export to offline bundle format
   klaat-snapshot export -f offline tutorial.md
 ```
+
+#### Output Comparison
+
+| Modern Brand UI (Default) | Legacy Web Components (`--legacy`) |
+|:---:|:---:|
+| ![Modern Brand Studio Codelab](docs/images/export-modern-preview.png) | ![Legacy klaat-elements Codelab](docs/images/export-legacy-preview.png) |
 
 ### `serve`
 
@@ -259,6 +271,32 @@ Examples:
   klaat-snapshot demo --no-serve
   klaat-snapshot demo -addr localhost:8080
 ```
+
+### `completion`
+
+Generate shell completion scripts for Bash, Zsh, or Fish.
+
+```bash
+klaat completion <bash|zsh|fish>
+```
+
+#### Setup
+
+- **Zsh**:
+  ```zsh
+  # Add to ~/.zshrc:
+  eval "$(klaat completion zsh)"
+  ```
+- **Bash**:
+  ```bash
+  # Add to ~/.bashrc:
+  eval "$(klaat completion bash)"
+  ```
+- **Fish**:
+  ```fish
+  # Add to ~/.config/fish/completions/klaat.fish:
+  klaat completion fish > ~/.config/fish/completions/klaat.fish
+  ```
 
 ## Codelab Format
 
@@ -349,6 +387,10 @@ Key elements:
 - `footer` - Custom footer HTML or text
 
 ## Google Docs Setup
+
+> For a complete walkthrough (including OAuth consent screen, test users, token storage, and troubleshooting), see [GCP_CREDENTIALS.md](GCP_CREDENTIALS.md).
+>
+> **Building without a GCP project?** If no `gcp_credentials.json` is present, Gradle automatically uses [`gcp_credentials.fake.json`](gcp_credentials.fake.json) so builds succeed out of the box — note that this is a **fake placeholder credential** and **cannot authenticate or read any Google Doc**.
 
 ### 1. Configure OAuth Credentials
 
@@ -567,7 +609,7 @@ All standard claat workflows using built-in formats are fully supported. If you 
 
 ## License
 
-Apache License 2.0 - See LICENSE file for details.
+Apache License 2.0 - See [LICENSE](LICENSE) for details.
 
 ## Credits
 
@@ -575,8 +617,8 @@ This project is inspired by and based on the archived [Google Codelabs Tools](ht
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md), our [Code of Conduct](CODE_OF_CONDUCT.md), and our [Security Policy](SECURITY.md) before submitting a Pull Request.
 
 ## Support
 
-For issues and questions, please use the [GitHub Issues](https://github.com/yourusername/klaat/issues) page.
+For issues and questions, please use the [GitHub Issues](https://github.com/kartikarora/klaat/issues) page.

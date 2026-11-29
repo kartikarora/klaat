@@ -19,37 +19,82 @@ import java.io.IOException
 import java.awt.Desktop
 import java.net.URI
 
-class GoogleDocsClient {
+class GoogleDocsClient(
+    val tokensDirectoryPath: String = System.getProperty("user.home") + "/.klaat/tokens",
+    val credentialsFilePath: String? = null
+) {
     private val jsonFactory = GsonFactory.getDefaultInstance()
-    private val tokensDirectoryPath = System.getProperty("user.home") + "/.klaat/tokens"
     private val scopes = listOf(DocsScopes.DOCUMENTS_READONLY)
 
-    private fun getCredentials(httpTransport: HttpTransport, retryCount: Int = 0): Credential {
-        // Try to load credentials from bundled resource first, then fall back to file
-        val clientSecrets = try {
-            // Try to load from bundled resource in classpath
-            val resourceStream = GoogleDocsClient::class.java.classLoader.getResourceAsStream("credentials/gcp_credentials.json")
-            if (resourceStream != null) {
-                resourceStream.reader().use { reader ->
-                    GoogleClientSecrets.load(jsonFactory, reader)
+    companion object {
+        internal const val FAKE_CLIENT_ID_PREFIX = "FAKE_"
+    }
+
+    internal fun loadClientSecrets(): GoogleClientSecrets {
+        val secrets = try {
+            // If explicit credentials file path provided, try that first
+            if (credentialsFilePath != null) {
+                val explicitFile = File(credentialsFilePath)
+                if (explicitFile.exists() && explicitFile.isFile) {
+                    FileReader(explicitFile).use { reader ->
+                        GoogleClientSecrets.load(jsonFactory, reader)
+                    }
+                } else {
+                    loadFromClasspathOrProjectRoot()
                 }
             } else {
-                // Fall back to file in project root (for development)
-                val projectRoot = System.getProperty("user.dir")
-                val credentialsFile = File(projectRoot, "gcp_credentials.json")
-
-                if (!credentialsFile.exists() || !credentialsFile.isFile) {
-                    throw Exception("Unable to start authentication service. Please try again later.")
-                }
-
-                FileReader(credentialsFile).use { reader ->
-                    GoogleClientSecrets.load(jsonFactory, reader)
-                }
+                loadFromClasspathOrProjectRoot()
             }
         } catch (e: Exception) {
             throw Exception("Unable to start authentication service. Please try again later.", e)
         }
 
+        if (secrets.details?.clientId.orEmpty().startsWith(FAKE_CLIENT_ID_PREFIX)) {
+            throw IllegalStateException(
+                "Klaat was built with fake placeholder credentials (gcp_credentials.fake.json) " +
+                    "and cannot authenticate with Google or read any Google Doc. " +
+                    "See GCP_CREDENTIALS.md to configure real OAuth credentials."
+            )
+        }
+
+        return secrets
+    }
+
+    private fun loadFromClasspathOrProjectRoot(): GoogleClientSecrets {
+        // Try to load from bundled resource in classpath
+        val resourceStream = GoogleDocsClient::class.java.classLoader.getResourceAsStream("credentials/gcp_credentials.json")
+        return if (resourceStream != null) {
+            resourceStream.reader().use { reader ->
+                GoogleClientSecrets.load(jsonFactory, reader)
+            }
+        } else {
+            // Fall back to file in project root (for development)
+            val projectRoot = System.getProperty("user.dir")
+            val credentialsFile = File(projectRoot, "gcp_credentials.json")
+
+            if (!credentialsFile.exists() || !credentialsFile.isFile) {
+                throw Exception("Unable to start authentication service. Please try again later.")
+            }
+
+            FileReader(credentialsFile).use { reader ->
+                GoogleClientSecrets.load(jsonFactory, reader)
+            }
+        }
+    }
+
+    internal fun buildFlow(httpTransport: HttpTransport): GoogleAuthorizationCodeFlow {
+        val clientSecrets = loadClientSecrets()
+        val tokensDir = File(tokensDirectoryPath)
+        return GoogleAuthorizationCodeFlow.Builder(
+            httpTransport, jsonFactory, clientSecrets, scopes
+        )
+            .setDataStoreFactory(FileDataStoreFactory(tokensDir))
+            .setAccessType("offline")
+            .build()
+    }
+
+    internal fun getCredentials(httpTransport: HttpTransport, retryCount: Int = 0): Credential {
+        val clientSecrets = loadClientSecrets()
         val tokensDir = File(tokensDirectoryPath)
         val flow = try {
             GoogleAuthorizationCodeFlow.Builder(
